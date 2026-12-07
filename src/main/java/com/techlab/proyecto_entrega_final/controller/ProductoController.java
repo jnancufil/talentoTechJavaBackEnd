@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-//import com.techlab.proyecto_entrega_final.dto.ProductoConCategoria;
+import com.techlab.proyecto_entrega_final.dto.ProductoConCategoria;
 import com.techlab.proyecto_entrega_final.model.Producto;
 import com.techlab.proyecto_entrega_final.service.ProductoService;
 
