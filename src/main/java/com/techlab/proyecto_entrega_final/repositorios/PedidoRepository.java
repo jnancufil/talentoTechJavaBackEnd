@@ -4,5 +4,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.techlab.proyecto_entrega_final.model.Pedido;
 
-public interface CategoriaRepository extends JpaRepository<Categoria, Integer> {
+public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 }

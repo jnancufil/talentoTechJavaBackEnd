@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Productos</title>
+  <title>Productos y pedidos</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1>Productos</h1>
+    <h1>Productos y pedidos</h1>
   </header>
 
   <main>
@@ -47,7 +47,7 @@
 
     <section>
       <div class="encabezado-lista">
-        <h2>Listado</h2>
+        <h2>Listado de productos</h2>
 
         <label class="filtro">Filtrar por categoría
           <select id="filtro-categoria"></select>
@@ -55,6 +55,58 @@
       </div>
 
       <div id="lista" class="lista"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Crear pedido</h2>
+      <p class="ayuda">Seleccioná productos, indicá la cantidad y agregalos al pedido. Al confirmar, se descuenta el stock.</p>
+
+      <div class="form-pedido">
+        <label>Producto
+          <select id="pedido-producto"></select>
+        </label>
+
+        <label>Cantidad
+          <input type="number" id="pedido-cantidad" min="1" step="1" value="1">
+        </label>
+
+        <div class="botones botones-pedido">
+          <button type="button" id="btn-agregar-item">Agregar al pedido</button>
+        </div>
+      </div>
+
+      <h3 class="subtitulo">Items del pedido</h3>
+      <div id="carrito-vacio" class="vacio">Todavía no agregaste productos al pedido.</div>
+      <div class="tabla-contenedor">
+        <table id="tabla-carrito" class="tabla" hidden>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="carrito-body"></tbody>
+        </table>
+      </div>
+
+      <div class="resumen-pedido">
+        <p class="total">Total: $ <span id="pedido-total">0.00</span></p>
+        <div class="botones">
+          <button type="button" id="btn-confirmar-pedido">Confirmar pedido</button>
+          <button type="button" id="btn-vaciar-carrito" class="secundario">Vaciar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="encabezado-lista">
+        <h2>Pedidos realizados</h2>
+        <button type="button" id="btn-recargar-pedidos" class="secundario">Actualizar</button>
+      </div>
+      <div id="lista-pedidos" class="lista-pedidos"></div>
     </section>
   </main>
 

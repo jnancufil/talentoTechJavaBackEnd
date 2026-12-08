@@ -162,3 +162,100 @@ button.peligro {
   gap: 8px;
   margin-top: 12px;
 }
+/* Formulario de pedido */
+.ayuda {
+  margin-top: 0;
+  color: #4b5563;
+  font-size: 0.92rem;
+}
+
+.form-pedido {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(120px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.botones-pedido {
+  grid-column: auto;
+}
+
+.subtitulo {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.tabla th {
+  background: #f9fafb;
+}
+
+.resumen-pedido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.total {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.vacio {
+  color: #6b7280;
+  font-size: 0.92rem;
+  margin: 8px 0;
+}
+
+button.chico {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.lista-pedidos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.tarjeta.pedido .pedido-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.pedido-items {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.pedido-items li {
+  margin: 4px 0;
+}
+
+@media (max-width: 700px) {
+  .form-pedido {
+    grid-template-columns: 1fr;
+  }
+}

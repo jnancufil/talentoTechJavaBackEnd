@@ -2,6 +2,8 @@ package com.techlab.proyecto_entrega_final.model;
 
 import java.math.BigDecimal;
 
+import com.techlab.proyecto_entrega_final.excepciones.StockInsuficienteException;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -72,6 +74,18 @@ public class Producto {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public boolean hayStock(int cantidadDeseada) {
+        return cantidadDeseada > 0 && this.stock >= cantidadDeseada;
+    }
+
+    public void descontarStock(int cantidad) {
+        if (!hayStock(cantidad)) {
+            throw new StockInsuficienteException(
+                    "Stock insuficiente para el producto '" + nombre + "'. Disponible: " + stock);
+        }
+        this.stock -= cantidad;
     }
 
     @Override
