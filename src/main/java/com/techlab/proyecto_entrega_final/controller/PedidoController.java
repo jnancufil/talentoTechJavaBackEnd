@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.techlab.proyecto_entrega_final.model.Pedido;
+import com.techlab.proyecto_entrega_final.dto.PedidoRequest;
+import com.techlab.proyecto_entrega_final.dto.PedidoResponse;
 import com.techlab.proyecto_entrega_final.service.PedidoService;
-import com.techlab.proyecto_entrega_final.service.PedidoService.ItemPedidoRequest;
 
 @RestController
 @RequestMapping("/pedidos")
@@ -29,13 +29,13 @@ public class PedidoController {
 
     // GET /pedidos -> lista de pedidos con sus items y total
     @GetMapping
-    public ResponseEntity<List<Pedido>> listar() {
+    public ResponseEntity<List<PedidoResponse>> listar() {
         return ResponseEntity.ok(pedidoService.listarTodos());
     }
 
     // GET /pedidos/{id} -> un pedido por id
     @GetMapping("/{id}")
-    public ResponseEntity<Pedido> obtener(@PathVariable Long id) {
+    public ResponseEntity<PedidoResponse> obtener(@PathVariable Long id) {
         return ResponseEntity.ok(pedidoService.obtenerPorId(id));
     }
 
@@ -43,25 +43,8 @@ public class PedidoController {
     // Body esperado:
     // { "items": [ { "productoId": 1, "cantidad": 2 }, ... ] }
     @PostMapping
-    public ResponseEntity<Pedido> crear(@RequestBody CrearPedidoRequest request) {
-        List<ItemPedidoRequest> items = request != null ? request.getItems() : null;
-        Pedido nuevo = pedidoService.crearPedido(items);
+    public ResponseEntity<PedidoResponse> crear(@RequestBody PedidoRequest request) {
+        PedidoResponse nuevo = pedidoService.crearPedido(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
-    }
-
-    // DTO de entrada para el body del POST /pedidos
-    public static class CrearPedidoRequest {
-        private List<ItemPedidoRequest> items;
-
-        public CrearPedidoRequest() {
-        }
-
-        public List<ItemPedidoRequest> getItems() {
-            return items;
-        }
-
-        public void setItems(List<ItemPedidoRequest> items) {
-            this.items = items;
-        }
     }
 }

@@ -2,10 +2,16 @@ package com.techlab.proyecto_entrega_final.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.techlab.proyecto_entrega_final.dto.ItemPedidoRequest;
+import com.techlab.proyecto_entrega_final.dto.ItemPedidoResponse;
+import com.techlab.proyecto_entrega_final.dto.PedidoRequest;
+import com.techlab.proyecto_entrega_final.dto.PedidoResponse;
+import com.techlab.proyecto_entrega_final.dto.ProductoPedidoResponse;
 import com.techlab.proyecto_entrega_final.excepciones.RecursoNoEncontradoException;
 import com.techlab.proyecto_entrega_final.model.Pedido;
 import com.techlab.proyecto_entrega_final.model.Producto;
@@ -23,17 +29,21 @@ public class PedidoService {
         this.productoService = productoService;
     }
 
-    public List<Pedido> listarTodos() {
-        return pedidoRepository.findAll();
+    public List<PedidoResponse> listarTodos() {
+        return pedidoRepository.findAll().stream()
+                .map(this::mapearPedido)
+                .collect(Collectors.toList());
     }
 
-    public Pedido obtenerPorId(Long id) {
-        return pedidoRepository.findById(id)
+    public PedidoResponse obtenerPorId(Long id) {
+        Pedido pedido = pedidoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No se encontró un pedido con el id " + id));
+        return mapearPedido(pedido);
     }
 
     @Transactional
-    public Pedido crearPedido(List<ItemPedidoRequest> itemsSolicitados) {
+    public PedidoResponse crearPedido(PedidoRequest request) {
+        List<ItemPedidoRequest> itemsSolicitados = (request != null) ? request.getItems() : null;
         if (itemsSolicitados == null || itemsSolicitados.isEmpty()) {
             throw new IllegalArgumentException("El pedido debe tener al menos un producto.");
         }
@@ -58,31 +68,33 @@ public class PedidoService {
         }
         pedido.recalcularTotal();
 
-        return pedidoRepository.save(pedido);
+        Pedido guardado = pedidoRepository.save(pedido);
+        return mapearPedido(guardado);
     }
 
-    // DTO simple para recibir los items del pedido en el JSON
-    public static class ItemPedidoRequest {
-        private int productoId;
-        private int cantidad;
+    private PedidoResponse mapearPedido(Pedido pedido) {
+        List<ItemPedidoResponse> items = pedido.getItems().stream()
+                .map(this::mapearItem)
+                .collect(Collectors.toList());
 
-        public ItemPedidoRequest() {
-        }
+        return new PedidoResponse(
+                pedido.getId(),
+                pedido.getFecha(),
+                pedido.getTotal(),
+                items);
+    }
 
-        public int getProductoId() {
-            return productoId;
-        }
+    private ItemPedidoResponse mapearItem(itemPedido item) {
+        Producto producto = item.getProducto();
+        ProductoPedidoResponse productoResponse = new ProductoPedidoResponse(
+                producto.getId(),
+                producto.getNombre());
 
-        public void setProductoId(int productoId) {
-            this.productoId = productoId;
-        }
-
-        public int getCantidad() {
-            return cantidad;
-        }
-
-        public void setCantidad(int cantidad) {
-            this.cantidad = cantidad;
-        }
+        return new ItemPedidoResponse(
+                item.getId(),
+                productoResponse,
+                item.getCantidadDeseada(),
+                item.getPrecioUnitario(),
+                item.getSubtotal());
     }
 }
